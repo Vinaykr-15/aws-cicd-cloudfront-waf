@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing dependencies..."
+  build:
+    commands:
+      - echo "Building static web application..."
+      - mkdir -p dist
+      - cp index.html dist/
+      - echo "Build completed on $(date)"
+  post_build:
+    commands:
+      - echo "Packaging deployment artifacts..."
+
+artifacts:
+  base-directory: dist
+  files:
+    - '**/*'
